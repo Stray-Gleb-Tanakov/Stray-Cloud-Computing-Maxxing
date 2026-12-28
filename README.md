@@ -126,3 +126,12 @@ Kopieer `k8s/secret.example.yaml` naar `k8s/secret.yaml` en vul een wachtwoord i
 ```
 
 ```
+
+## Ingress
+Traefik moet geïnstalleerd zijn voor je apply doet:
+
+    helm repo add traefik https://traefik.github.io/charts
+    helm repo update
+    helm install traefik traefik/traefik --namespace traefik --create-namespace --wait
+
+De applicatie staat op http://storingen.localhost
