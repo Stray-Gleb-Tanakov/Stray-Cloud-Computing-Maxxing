@@ -4,6 +4,8 @@ metadata:
   name: db
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: db
@@ -17,10 +19,15 @@ spec:
           image: postgres:18
           ports:
             - containerPort: 5432
-          env:
-            - name: POSTGRES_USER
-              value: storing
-            - name: POSTGRES_PASSWORD
-              value: storing123
-            - name: POSTGRES_DB
-              value: storingsmelder
+          envFrom:
+            - configMapRef:
+                name: storingsmelder-config
+            - secretRef:
+                name: storingsmelder-secret
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: db-data

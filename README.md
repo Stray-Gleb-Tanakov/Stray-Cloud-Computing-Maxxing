@@ -120,10 +120,8 @@ Controle: http://localhost:8000/health toont PostgreSQL.
 ```powershell
 kubectl delete namespace proef
 ```
-
-## Opmerking
-
-Het databasewachtwoord staat nog in de manifests. Dit wordt opgelost in opdracht 3.
+## Secret
+Kopieer `k8s/secret.example.yaml` naar `k8s/secret.yaml` en vul een wachtwoord in voor je `kubectl apply` uitvoert.
 
 ```
 

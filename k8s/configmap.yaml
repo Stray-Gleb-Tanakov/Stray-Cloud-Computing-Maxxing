@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: storingsmelder-config
+data:
+  APP_TITEL: Storingsmelder But Cooler and Mine
+  POSTGRES_USER: storing
+  POSTGRES_DB: storingsmelder
+  DB_HOST: db

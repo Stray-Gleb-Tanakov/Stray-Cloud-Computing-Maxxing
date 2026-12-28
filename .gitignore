@@ -16,3 +16,4 @@ data/
 
 # Local secrets
 .env
+k8s/secret.yaml
